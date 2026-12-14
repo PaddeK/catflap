@@ -6,6 +6,8 @@ the [releases page](https://github.com/PaddeK/catflap/releases). To upgrade, see
 
 ## Unreleased
 
+## v0.7.1 (2026-12-14)
+
 - Security: updated `github.com/klauspost/compress` to v1.21.0. Versions before v1.20.2 could
   crash on a crafted zstd frame
   ([GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8)), and catflap
