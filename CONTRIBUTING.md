@@ -9,7 +9,7 @@ things are the way they are.
 
 ## Build
 
-Needs Go 1.27.4 or later (see `go.mod`).
+Needs Go 1.27.5 or later (see `go.mod`).
 
 ```sh
 go build -o catflap ./cmd/catflap

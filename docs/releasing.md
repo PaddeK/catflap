@@ -52,10 +52,14 @@ The release process relies on these settings; check them on a fork:
 
 ## Dependencies
 
-Go dependencies are bumped by hand. tailcat and `tailscale.com` must move together: tailcat
-depends on `tailscale.com`, and catflap embeds both. catflap needs tailcat features newer than
-v0.7.0, so `go.mod` pins a commit on tailcat's main branch; switch to the tag once tailcat v0.8
-is released.
+Go dependencies are bumped by hand; Dependabot only opens security updates for them. tailcat
+and `tailscale.com` must move together: tailcat depends on `tailscale.com`, and catflap embeds
+both. Use tailcat release tags and a stable `tailscale.com` release that contains the commit the
+tailcat tag requires (`gh api repos/tailscale/tailscale/compare/<commit>...v1.x.y` shows
+"ahead"). Keep `gvisor.dev/gvisor` at the version `tailscale.com` requires: its netstack is
+tied to gVisor internals, so `go get -u ./...` moving gVisor to its newest snapshot is not safe.
+Run `govulncheck ./...` before a release; the Go version in `go.mod` decides which Go builds the
+release binaries, so bump it for standard library fixes.
 
 ## Cut a release
 

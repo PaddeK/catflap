@@ -58,8 +58,7 @@ The full command list is `catflap help`; `catflap <command> -h` shows a command'
 - **tailcat's `Server.AllowClient` hook** asks catflap about each new client at connect time.
   Adding or removing a device changes an in-memory set: no restart is needed, and there is never
   a moment where the server accepts everyone. `Server.DisconnectClient` cuts off a removed
-  device right away. These hooks need a tailcat newer than v0.7.0 (see
-  [releasing](releasing.md#dependencies)).
+  device right away. These hooks came with tailcat v0.8.0.
 - **The DERP server is embedded** in the relay (`tailscale.com/derp/derpserver` +
   `tailscale.com/net/stunserver` + Let's Encrypt via `autocert`). DERP, the enrollment API and
   the homelab API share **port 443**. The relay needs no Go toolchain and no separate build.

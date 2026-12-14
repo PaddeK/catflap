@@ -6,6 +6,19 @@ the [releases page](https://github.com/PaddeK/catflap/releases). To upgrade, see
 
 ## Unreleased
 
+- Security: updated `github.com/klauspost/compress` to v1.21.0. Versions before v1.20.2 could
+  crash on a crafted zstd frame
+  ([GHSA-fpmh-frq8-7rj8](https://github.com/advisories/GHSA-fpmh-frq8-7rj8)), and catflap
+  reaches that code through Tailscale.
+- Security: built with Go 1.27.5 and `golang.org/x/net` v0.65.0, which fix several
+  denial-of-service bugs in `net/http`, `encoding/json` and `mime/multipart` that catflap's
+  relay and clients reach. `govulncheck` now finds no reachable vulnerabilities. Building from
+  source needs Go 1.27.5 or later.
+- Updated tailcat to its v0.8.0 release (catflap used a commit from its main branch before)
+  and Tailscale to its stable v1.106.5 release, plus the other Go dependencies. Among tailcat's
+  fixes: closing a tunnel no longer hangs after many short connections.
+- Release builds use GoReleaser v2.20.6.
+
 ## v0.7.0 (2026-11-22)
 
 - Temporary devices: `catflap invite NAME --expires 7d` removes the device automatically 7 days
